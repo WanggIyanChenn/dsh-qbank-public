@@ -14,8 +14,8 @@ This repository must not contain:
 Run:
 
 ```bash
-npm run scan
-npm test
+pnpm scan
+pnpm test
 ```
 
 The scan script (`tools/scan-sensitive.mjs`) is a guard, not a complete audit. Review the diff before publishing. CI runs the scan and tests on each push and pull request.

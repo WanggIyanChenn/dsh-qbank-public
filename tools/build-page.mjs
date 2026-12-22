@@ -6,7 +6,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, statSync } from 'node:fs';
 import { existsSync } from 'node:fs';
-import { join, dirname, resolve, basename } from 'node:path';
+import { join, dirname, resolve, basename, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
@@ -14,9 +14,11 @@ import { spawnSync } from 'node:child_process';
 import { validateBank } from '../lib/core/contract.js';
 import { getType } from '../lib/core/registry.js';
 import { defaultBadges } from '../lib/core/badges/defaults.js';
+import { pickPython, toPosixPath } from '../lib/platform.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
+const relFromCwd = (p) => toPosixPath(relative(process.cwd(), p));
 const THEMES = ['material', 'ios-frosted', 'win10-tiles'];
 const RARITY = ['普通', '稀有', '史诗', '传说'];
 
@@ -176,10 +178,18 @@ function main() {
   try {
     const charsFile = join(tmp, 'chars.txt'); const fontCssFile = join(tmp, 'fonts.css');
     writeFileSync(charsFile, chars, 'utf8');
-    const py = process.env.QBANK_PYTHON || 'python3';
-    const r = spawnSync(py, [join(HERE, 'font-subset.py'), '--theme', theme, '--chars-file', charsFile, '--out', fontCssFile], { encoding: 'utf8' });
-    if (r.status !== 0) throw new Error('字体子集化失败：' + (r.stderr || r.stdout || '').slice(-500));
-    const fontCss = readFileSync(fontCssFile, 'utf8');
+    const py = pickPython();
+    let fontCss = '';
+    let fontMode = 'embedded';
+    let fontNote = '';
+    if (py) {
+      const r = spawnSync(py.cmd, [...py.args, join(HERE, 'font-subset.py'), '--theme', theme, '--chars-file', charsFile, '--out', fontCssFile], { encoding: 'utf8' });
+      if (r.status !== 0) throw new Error('字体子集化失败：' + (r.stderr || r.stdout || '').slice(-500));
+      fontCss = readFileSync(fontCssFile, 'utf8');
+    } else {
+      fontMode = 'system';
+      fontNote = '；未找到 Python/fontTools，跳过内嵌字体，页面改用系统字体（要内嵌字体请安装 Python 3 与 fonttools，或设置 QBANK_PYTHON）';
+    }
     const html = skeleton
       .replace('__TITLE__', `${data.title} · ${themeMeta.name || theme}`)
       .replace('__FONT_CSS__', fontCss)
@@ -193,16 +203,17 @@ function main() {
     writeFileSync(resolve(a.out), html, 'utf8');
     const digest = sha16(Buffer.from(html));
     const manifest = {
-      generator: fileURLToPath(import.meta.url), generator_sha: sha16(readFileSync(fileURLToPath(import.meta.url))),
-      bank: bankPath, bank_sha: sha16(readFileSync(bankPath)),
-      theme, theme_name: themeMeta.name || theme, out: resolve(a.out), digest,
-      config: cfgInfo.path ? cfgInfo.path : null, seed, encryption: enc, exam: !!template,
+      generator: relFromCwd(fileURLToPath(import.meta.url)), generator_sha: sha16(readFileSync(fileURLToPath(import.meta.url))),
+      bank: relFromCwd(bankPath), bank_sha: sha16(readFileSync(bankPath)),
+      theme, theme_name: themeMeta.name || theme, out: relFromCwd(resolve(a.out)), digest,
+      config: cfgInfo.path ? relFromCwd(cfgInfo.path) : null, seed, encryption: enc, exam: !!template,
+      font_mode: fontMode,
       items: bank.items.length, counts: res.stats.counts,
       fingerprint: sha16(Buffer.from(bank.items.map((x) => x.id).join(',') + JSON.stringify(res.stats.counts))),
       build: new Date().toISOString(),
     };
     writeFileSync(resolve(a.out) + '.build.json', JSON.stringify(manifest, null, 1), 'utf8');
-    console.log(`${theme} → ${basename(a.out)} (${(html.length / 1024).toFixed(0)} KB, ${bank.items.length} 题, digest ${digest})`);
+    console.log(`${theme} → ${basename(a.out)} (${(html.length / 1024).toFixed(0)} KB, ${bank.items.length} 题, digest ${digest})${fontNote}`);
   } finally { rmSync(tmp, { recursive: true, force: true }); }
 }
 main();

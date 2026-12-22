@@ -5,8 +5,8 @@
 - Run before opening a pull request:
 
 ```bash
-npm test
-npm run scan
+pnpm test
+pnpm scan
 ```
 
 - For page changes, also rebuild a sample page and run `tools/test-page.py` (and `tools/test-exam.py` for exam changes), then the build-discipline `preflight.py` checks.

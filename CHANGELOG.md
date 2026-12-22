@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.6 — 2026-12-22
+
+- 跨平台修复：Windows 下 `safeFile` / `workspaceFile` 改用 `path.relative` 边界检查，修复面板静态资源与文件接口；`qbank_status` 的项目名匹配同时识别 `/` 与 `\`。
+- 构建器恢复 Python 探测与字体降级：`QBANK_PYTHON` → 本机 venv → `py -3`/`python`/`python3`；缺少 Python 或 `fontTools` 时跳过内嵌字体、改用系统字体，构建不再失败。
+- 新增 `lib/platform.js`：集中工作区解析（`config.workspace` > `QBANK_WORKSPACE` > cwd）、`DSH_HOME`/`AGENTS_HOME` 技能目录、路径边界检查与 Python 候选。
+- 工具输入/输出限制在工作区内；构建清单改为相对路径。
+- 包管理改为 pnpm（`pnpm-lock.yaml`）；Node 版本锁定 26.13.1，CI 扩展为 Ubuntu / Windows / macOS 三平台矩阵，并加入样例构建冒烟。
+- 增加 `.gitattributes`、`.editorconfig` 与跨平台测试。
+
 ## 0.1.5 — 2026-12-22
 
 - 英文显示名由 `Wengu` 改为 `Wenku`（邮政式拼写；严格 Wade-Giles 可写作 Wen-ku）。

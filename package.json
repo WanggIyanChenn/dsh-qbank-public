@@ -1,6 +1,6 @@
 {
   "name": "dsh-qbank",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "private": false,
   "type": "module",
   "description": "温故：Bank v2 契约、校验、三主题页面构建、进度/拟合核心与随包技能。",
@@ -39,11 +39,12 @@
     }
   },
   "engines": {
-    "node": ">=20",
+    "node": ">=26.13.1",
     "dsh": ">=0.2.2-rc.3 <0.3.0"
   },
+  "packageManager": "pnpm@12.18.0",
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test",
     "scan": "node tools/scan-sensitive.mjs"
   },
   "repository": {

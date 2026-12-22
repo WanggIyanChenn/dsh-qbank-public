@@ -33,7 +33,7 @@ description: Build and validate Bank v2 question banks, then generate single-fil
 ## 数据保护
 
 - 不要在公开仓库或可分发页面中放入真实个人信息、访问令牌、私有题库原件或本机绝对路径。
-- 公开材料的检查：`npm run scan`（`tools/scan-sensitive.mjs`）。
+- 公开材料的检查：`pnpm scan`（`tools/scan-sensitive.mjs`）。
 - 离线页面的“加密”只是混淆；密钥随页面下发。
 
 ## 进度与拟合
