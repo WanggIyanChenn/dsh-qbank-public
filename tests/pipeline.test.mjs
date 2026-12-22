@@ -9,7 +9,7 @@ test('initProject 建骨架并可被 listProjectsView 扫描；Bank v2 校验状
   const ws = mkdtempSync(join(tmpdir(), 'qbank-ws-'));
   try {
     const r = initProject(ws, '示例', { title: '示例题库' });
-    assert.ok(r.rel.includes('20_进行中/题库_示例'));
+    assert.ok(r.rel.includes(join('20_进行中', '题库_示例')));
     assert.ok(listProjectsView(ws).length === 1);
     const bankSrc = new URL('../fixtures/sample-bank.json', import.meta.url);
     const bankDst = join(r.dir, '10_题库', 'bank.json');
