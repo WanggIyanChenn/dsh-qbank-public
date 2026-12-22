@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5 — 2026-12-22
+
+- 英文显示名由 `Wengu` 改为 `Wenku`（邮政式拼写；严格 Wade-Giles 可写作 Wen-ku）。
+
 ## 0.1.4 — 2026-12-22
 
 - 侧栏入口与面板显示名改为「温故」（英文 Wengu）；package 的 `dsh.displayName` 同步更新。

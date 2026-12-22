@@ -1,6 +1,6 @@
 {
   "name": "dsh-qbank",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": false,
   "type": "module",
   "description": "温故：Bank v2 契约、校验、三主题页面构建、进度/拟合核心与随包技能。",
