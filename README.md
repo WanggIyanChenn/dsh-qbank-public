@@ -1,6 +1,6 @@
-# dsh-qbank
+# 温故（dsh-qbank）
 
-题库线插件：把题库转成 **Bank v2**，校验后生成单文件刷题页（五种题型、复习进度、正确率拟合、按需加密与模拟考）。三套主题（Material、iOS 毛玻璃、Windows 10 磁贴），字体按实际用字子集化并内嵌。
+温故插件：把题库转成 **Bank v2**，校验后生成单文件刷题页（五种题型、复习进度、正确率拟合、按需加密与模拟考）。三套主题（Material、iOS 毛玻璃、Windows 10 磁贴），字体按实际用字子集化并内嵌。
 
 > A DSH plugin for question banks: validate Bank v2 data and build self-contained practice pages with five question types, spaced-review progress, score projection, optional encryption and mock exams.
 
@@ -16,7 +16,7 @@
 
 ## 侧边栏面板
 
-在侧边栏打开「题库线」后，可以新建项目、导入/校验题库、调整主题/种子色/页面加密/模拟考、构建并打开页面。详见 [docs/PANEL.md](docs/PANEL.md)。
+在侧边栏打开「温故」后，可以新建项目、导入/校验题库、调整主题/种子色/页面加密/模拟考、构建并打开页面。详见 [docs/PANEL.md](docs/PANEL.md)。
 
 ## 安装（DSH 插件）
 

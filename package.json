@@ -1,9 +1,9 @@
 {
   "name": "dsh-qbank",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": false,
   "type": "module",
-  "description": "题库线：Bank v2 契约、校验、三主题页面构建、进度/拟合核心与随包技能。",
+  "description": "温故：Bank v2 契约、校验、三主题页面构建、进度/拟合核心与随包技能。",
   "main": "./lib/index.js",
   "exports": {
     ".": "./lib/index.js",
@@ -31,7 +31,7 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
-    "displayName": "题库线",
+    "displayName": "温故",
     "description": "题库本体、校验、主题页面构建与刷题工具：五题型、三主题、进度与正确率拟合。",
     "client": {
       "platform": "web",
