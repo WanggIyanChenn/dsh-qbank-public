@@ -1,0 +1,13 @@
+{
+  "title": "学习科学示例题库",
+  "theme": "material",
+  "features": { "encryption": false },
+  "exam": {
+    "template": {
+      "name": "示例模拟考",
+      "minutes": 30,
+      "need": { "single": 1, "multi": 1, "cloze": 1, "order": 1, "short": 1 },
+      "points": { "single": 1, "multi": 2, "cloze": 2, "order": 2, "short": 10 }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "ios-frosted",
+  "name": "iOS 标准毛玻璃（Web 近似）",
+  "version": 1,
+  "css": "theme.css",
+  "fonts": {"latin": "ProtoInter", "cjk": "ProtoNoto"}
+}

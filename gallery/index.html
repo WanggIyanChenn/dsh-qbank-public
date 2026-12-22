@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>题库线</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="head">
+  <div>
+    <h1>题库线</h1>
+    <p class="sub" id="workspace">读取中…</p>
+  </div>
+  <button id="refresh">刷新</button>
+</header>
+<section class="projects" id="projects"></section>
+<div class="empty" id="empty" hidden>
+  还没有题库项目。工作区 <code>20_进行中/题库_&lt;name&gt;/</code>（或 15_已发布 下）有 <code>10_题库/*.json</code> 的才会出现在这里。
+</div>
+<script src="app.js"></script>
+</body>
+</html>

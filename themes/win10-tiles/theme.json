@@ -1,0 +1,7 @@
+{
+  "id": "win10-tiles",
+  "name": "Windows 10 磁贴",
+  "version": 1,
+  "css": "theme.css",
+  "fonts": {"latin": "ProtoSelawik", "cjk": "ProtoNoto"}
+}

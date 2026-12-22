@@ -1,0 +1,10 @@
+{
+  "id": "material",
+  "name": "Material 3 Expressive",
+  "version": 1,
+  "default": true,
+  "css": "theme.css",
+  "tokens": "tokens.css",
+  "fonts": {"latin": "ProtoRoboto", "cjk": "ProtoNoto"},
+  "seed": "#7C4DFF"
+}

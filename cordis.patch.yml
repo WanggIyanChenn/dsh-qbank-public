@@ -1,0 +1,5 @@
+# dsh-qbank — shipped patch declaration. No machine-specific paths here.
+# The workspace defaults to the process cwd; override it in your profile layer.
+- insert:
+    - id: dsh-qbank
+      name: dsh-qbank

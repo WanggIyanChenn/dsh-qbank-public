@@ -1,0 +1,70 @@
+/* 由 seed #7C4DFF 生成的 Material 3 色板（material-color-utilities 0.2.7）
+   主色 #6833ea；换 seed：node material_seed_tokens.mjs "#XXXXXX" > material.tokens.css */
+:root{
+  --md-primary: #6833ea;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #e8deff;
+  --md-on-primary-container: #20005f;
+  --md-secondary: #615b71;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #e7def8;
+  --md-on-secondary-container: #1d192b;
+  --md-tertiary: #7d5261;
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: #ffd9e4;
+  --md-on-tertiary-container: #31111e;
+  --md-error: #ba1a1a;
+  --md-on-error: #ffffff;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #410002;
+  --md-surface: #fffbff;
+  --md-on-surface: #1c1b1e;
+  --md-surface-variant: #e6e0ec;
+  --md-on-surface-variant: #48454e;
+  --md-outline: #79757f;
+  --md-outline-variant: #cac4cf;
+  --md-inverse-surface: #313033;
+  --md-inverse-on-surface: #f4eff4;
+  --md-inverse-primary: #cdbdff;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f7f2f7;
+  --md-surface-container: #f1ecf1;
+  --md-surface-container-high: #ece7eb;
+  --md-surface-container-highest: #e6e1e6;
+  --md-error-soft: rgba(186,26,26,0.12);
+}
+@media (prefers-color-scheme: dark){
+:root{
+  --md-primary: #cdbdff;
+  --md-on-primary: #370096;
+  --md-primary-container: #4f00d0;
+  --md-on-primary-container: #e8deff;
+  --md-secondary: #cbc3dc;
+  --md-on-secondary: #322e41;
+  --md-secondary-container: #494458;
+  --md-on-secondary-container: #e7def8;
+  --md-tertiary: #eeb8ca;
+  --md-on-tertiary: #492533;
+  --md-tertiary-container: #633b4a;
+  --md-on-tertiary-container: #ffd9e4;
+  --md-error: #ffb4ab;
+  --md-on-error: #690005;
+  --md-error-container: #93000a;
+  --md-on-error-container: #ffb4ab;
+  --md-surface: #1c1b1e;
+  --md-on-surface: #e6e1e6;
+  --md-surface-variant: #48454e;
+  --md-on-surface-variant: #cac4cf;
+  --md-outline: #938f99;
+  --md-outline-variant: #48454e;
+  --md-inverse-surface: #e6e1e6;
+  --md-inverse-on-surface: #313033;
+  --md-inverse-primary: #6833ea;
+  --md-surface-container-lowest: #0f0e11;
+  --md-surface-container-low: #141316;
+  --md-surface-container: #201f23;
+  --md-surface-container-high: #2b292d;
+  --md-surface-container-highest: #363438;
+  --md-error-soft: rgba(255,180,171,0.16);
+}
+}

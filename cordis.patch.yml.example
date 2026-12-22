@@ -1,0 +1,5 @@
+# Optional profile-layer override: point the plugin at a workspace root.
+- id: dsh-qbank
+  name: dsh-qbank
+  config:
+    workspace: '/path/to/your/workspace'
