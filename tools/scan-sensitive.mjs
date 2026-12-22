@@ -5,7 +5,7 @@
  * 用法：node tools/scan-sensitive.mjs
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative, extname } from 'node:path';
+import { join, relative, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -33,7 +33,7 @@ function walk(dir, out = []) {
       if (SKIP_DIRS.has(entry.name)) continue;
       walk(join(dir, entry.name), out);
     } else if (entry.isFile()) {
-      const rel = relative(ROOT, join(dir, entry.name));
+      const rel = relative(ROOT, join(dir, entry.name)).split(sep).join('/');
       if (rel === SELF) continue;
       if (BINARY.has(extname(entry.name).toLowerCase())) continue;
       out.push(rel);
