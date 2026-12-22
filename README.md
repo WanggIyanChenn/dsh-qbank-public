@@ -14,6 +14,10 @@
 - **主题**：`material`（seed 生成色板）、`ios-frosted`、`win10-tiles`；字体子集内嵌，无外部请求。
 - **DSH 集成**：5 个工具（`qbank_status / init / import / check / build`）、`/dsh-qbank` 面板与 API、随包技能 `question-bank-pipeline`。
 
+## 侧边栏面板
+
+在侧边栏打开「题库线」后，可以新建项目、导入/校验题库、调整主题/种子色/页面加密/模拟考、构建并打开页面。详见 [docs/PANEL.md](docs/PANEL.md)。
+
 ## 安装（DSH 插件）
 
 要求 Node.js ≥ 20，DSH 版本满足 `>=0.2.2-rc.3 <0.3.0`。
@@ -71,7 +75,8 @@ npm run scan
 - [docs/BANK_V2.md](docs/BANK_V2.md) — Bank v2 字段与扩展接口
 - [docs/CONFIG_FEATURES.md](docs/CONFIG_FEATURES.md) — 配置、加密、模拟考
 - [docs/PROGRESS_AND_PROJECTION.md](docs/PROGRESS_AND_PROJECTION.md) — 进度与拟合口径
-- [docs/PAGE_FEATURES.md](docs/PAGE_FEATURES.md) — 页面功能与交互
+- [docs/PAGE_FEATURES.md](docs/PAGE_FEATURES.md) — 构建出的刷题页功能与交互
+- [docs/PANEL.md](docs/PANEL.md) — 侧边栏面板的按钮、开关与 API
 - [CHANGELOG.md](CHANGELOG.md) — 版本记录
 
 ## 许可

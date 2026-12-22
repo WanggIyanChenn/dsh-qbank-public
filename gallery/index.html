@@ -7,17 +7,76 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="wrap">
 <header class="head">
-  <div>
+  <div class="head-main">
     <h1>题库线</h1>
     <p class="sub" id="workspace">读取中…</p>
   </div>
-  <button id="refresh">刷新</button>
+  <div class="head-actions">
+    <button id="refresh" class="btn">刷新</button>
+  </div>
 </header>
+
+<section class="actionbar">
+  <button id="newProjectBtn" class="btn primary">＋ 新建项目</button>
+  <button id="importBtn" class="btn">导入题库</button>
+  <span class="hint" id="countHint"></span>
+</section>
+
+<section class="panel" id="newProjectPanel" hidden>
+  <form id="newProjectForm" class="formgrid">
+    <label class="field">项目名
+      <input name="name" required placeholder="例如：思政_1101" autocomplete="off">
+    </label>
+    <label class="field">页面标题
+      <input name="title" placeholder="可省；默认用项目名" autocomplete="off">
+    </label>
+    <div class="form-actions">
+      <button type="submit" class="btn primary">创建项目</button>
+      <button type="button" class="btn" data-close="newProjectPanel">取消</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel" id="importPanel" hidden>
+  <form id="importForm" class="formgrid">
+    <label class="field">目标项目
+      <select name="project" id="importProject" required></select>
+    </label>
+    <label class="field">题库文件
+      <input type="file" name="file" id="importFile" accept=".json,application/json">
+    </label>
+    <label class="field wide">或填写工作区相对路径
+      <input name="input" id="importInput" placeholder="例如：20_进行中/题库_示例/00_素材/old.json" autocomplete="off">
+    </label>
+    <label class="field">输出文件名
+      <input name="filename" id="importFilename" placeholder="bank.json" autocomplete="off">
+    </label>
+    <label class="field">标题（可省）
+      <input name="title" placeholder="覆盖题库标题" autocomplete="off">
+    </label>
+    <label class="field">seed（可省）
+      <input name="seed" placeholder="#7C4DFF" autocomplete="off">
+    </label>
+    <label class="check-field">
+      <input type="checkbox" name="overwrite"> 覆盖同名文件
+    </label>
+    <div class="form-actions">
+      <button type="submit" class="btn primary">导入并校验</button>
+      <button type="button" class="btn" data-close="importPanel">取消</button>
+    </div>
+  </form>
+</section>
+
 <section class="projects" id="projects"></section>
 <div class="empty" id="empty" hidden>
-  还没有题库项目。工作区 <code>20_进行中/题库_&lt;name&gt;/</code>（或 15_已发布 下）有 <code>10_题库/*.json</code> 的才会出现在这里。
+  <p>还没有题库项目。</p>
+  <p>点上方「新建项目」，再「导入题库」；也可以先把 Bank v2 JSON 放到 <code>20_进行中/题库_&lt;name&gt;/10_题库/</code> 后刷新。</p>
+</section>
 </div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="app.js"></script>
 </body>
 </html>
